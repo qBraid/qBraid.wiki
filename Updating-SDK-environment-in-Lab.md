@@ -1,4 +1,4 @@
-## 1. Install/upgrade venv packages in Lab
+## Install/upgrade venv packages in Lab
 Login to <https://lab.qbraid.com>, install the current `qBraid-SDK` environment if it not already, and open Terminal. Make sure that qBraid Quantum Jobs are disabled in the SDK environment using the qBraid CLI:
 
 ```shell
@@ -34,7 +34,7 @@ Revert `include-system-site-packages` venv config value to `true`:
 sed -i 's/false/true/' /home/jovyan/.qbraid/environments/qbraid_sdk_9j9sjy/pyenv/pyvenv.cfg
 ```
 
-## 2. Copy updated environment to EFS
+## Copy updated environment to EFS
 
 `ssh` into EC2 to access the EFS filesystem, and navigate to the global environment directory:
 
@@ -69,7 +69,7 @@ There are a few important things to note when carrying out the step above:
 
 3. If the email associated with your account is exampleuser@gmail.com, then the value `userdir` in the filepath above will be `exampleuser-40gmail-2ecom`. Notice how `@` is mapped to `-40`, And `.` is mapped to `-2e`. Similar mappings exist for a number of other values, so keep that in mind when specifying the directory associated with your account.
 
-## 3. Verify successful update in Lab
+## Verify successful update in Lab
 
 Finally, navigate back to lab, uninstall and re-install the `qBraid-SDK` environment, activate the `qBraid-SDK` environment from the environment manager, open a new notebook with the `Python 3 [qBraid-SDK]` kernel, and verify that the imports work, and that the new version is as expected:
 
